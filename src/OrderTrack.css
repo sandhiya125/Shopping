@@ -1,0 +1,97 @@
+.tracking-page {
+    min-height: 80vh;
+    padding: 50px 20px;
+    text-align: center;
+    background: #fff7fb;
+  }
+  
+  .tracking-page h1 {
+    color: #222;
+    font-size: 32px;
+  }
+  
+  .tracking-page > p {
+    color: #777;
+    margin-bottom: 30px;
+  }
+  
+  .tracking-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .tracking-form input {
+    width: 280px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .tracking-form button {
+    padding: 14px 25px;
+    border: none;
+    background: #e83e8c;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .tracking-card {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #00000012;
+    text-align: left;
+  }
+  
+  .tracking-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  .tracking-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 10px;
+  }
+  
+  .tracking-step {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+  }
+  
+  .step-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #ddd;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+  }
+  
+  .step-circle.active {
+    background: #e83e8c;
+  }
+  
+  @media (max-width: 600px) {
+    .tracking-steps {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .tracking-step {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+  }

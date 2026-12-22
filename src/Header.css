@@ -1,0 +1,151 @@
+.top-offer {
+  width: 100%;
+  background: #000;
+  color: white;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: shoppingMarquee 22s linear infinite;
+}
+
+@keyframes shoppingMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.sz-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #000;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.sz-logo {
+  text-decoration: none;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sz-logo span {
+  color: #f5c542;
+  margin-left: 5px;
+}
+
+.sz-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.sz-nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.sz-nav a:hover {
+  color: #f5c542;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-icons button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.header-icons button:hover {
+  color: #f5c542;
+  transform: scale(1.15);
+}
+
+.sz-search-box {
+  background: #111;
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sz-search-box input {
+  width: 60%;
+  max-width: 500px;
+  padding: 13px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  outline: none;
+}
+
+.sz-search-box button {
+  background: #f5c542;
+  color: black;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .sz-header {
+    flex-wrap: wrap;
+    padding: 12px 4%;
+  }
+
+  .sz-logo {
+    font-size: 19px;
+  }
+
+  .sz-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .sz-nav a {
+    font-size: 13px;
+  }
+
+  .header-icons {
+    gap: 12px;
+  }
+
+  .header-icons button {
+    font-size: 19px;
+  }
+
+  .sz-search-box input {
+    width: 70%;
+  }
+}
