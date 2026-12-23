@@ -8,6 +8,7 @@ import Category from './pages/Category';
 import AddProduct from './pages/AddProduct';
 import Login from './pages/Login';
 import OrderTrack from './OrderTrack';
+import Register from './Register';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/category" element={<Category />} />
         <Route path="/add-product" element={<AddProduct />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/order-track" element={<OrderTrack/>} />
       </Routes>
     </>
