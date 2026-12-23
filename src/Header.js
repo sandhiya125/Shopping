@@ -52,6 +52,10 @@ const Header = () => {
           <Link to="/shop">Shop</Link>
           <Link to="/category">Categories</Link>
           <Link to="/order-track">OrderTrack</Link>
+          <Link to="/cart">
+  <FiShoppingBag />
+</Link>
+
           
         </nav>
 

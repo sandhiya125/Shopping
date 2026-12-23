@@ -131,11 +131,12 @@ const Shop = () => {
     return result;
   }, [search, category, size, color, minPrice, maxPrice, rating, brand, sort]);
 
-  const addToCart = (product) => {
-    setCart((prev) => [...prev, product]);
-    alert(product.name + " added to cart!");
+  const addToCart = (p) => {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name: p.name || p.title, price: p.price, quantity: 1 });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert('Added to cart!');
   };
-
   const toggleWishlist = (id) => {
     setWishlist((prev) =>
       prev.includes(id)
@@ -156,9 +157,34 @@ const Shop = () => {
     setSort("featured");
   };
 
-  const buyNow = (product) => {
-    addToCart(product);
-    alert("Your product is ready for checkout!");
+  const buyNow = (p) => {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name: p.name || p.title, price: p.price, quantity: 1 });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.href = '/cart';
+  };
+  const handleAddToCart = (product) => {
+    const existingCart = JSON.parse(localStorage.getItem('cart')) || [];
+    existingCart.push({
+      name: product.name || product.title,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+    localStorage.setItem('cart', JSON.stringify(existingCart));
+    alert(`${product.name || product.title} added to cart!`);
+  };
+
+  const handleBuyNow = (product) => {
+    const existingCart = JSON.parse(localStorage.getItem('cart')) || [];
+    existingCart.push({
+      name: product.name || product.title,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+    localStorage.setItem('cart', JSON.stringify(existingCart));
+    window.location.href = '/cart';
   };
 
   return (
