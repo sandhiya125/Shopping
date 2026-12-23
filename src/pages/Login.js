@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Link } from 'react-router-dom';
+
 import "./Login.css";
 
 function Login() {
@@ -37,6 +39,10 @@ function Login() {
 
           <button type="submit">LOGIN</button>
         </form>
+        <p style={{ marginTop: '15px', textAlign: 'center' }}>
+  Don't have an account? <Link to="/register">Register</Link>
+</p>
+
 
         <p className="register-text">
           Don't have an account? <a href="/register">Register</a>
