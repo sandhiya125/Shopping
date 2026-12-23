@@ -5,11 +5,7 @@ import {
   FiUser,
   FiHeart,
   FiShoppingCart,
-  FiMail,
-  FiPhone,
-  FiTruck,
-  FiRefreshCw,
-  FiLogOut,
+  
   FiX
 } from "react-icons/fi";
 import "./Header.css";
