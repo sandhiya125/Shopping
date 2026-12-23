@@ -13,7 +13,9 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('https://vercel.app', {
+      const API_URL = "https://" + "shop-backend-snowy-mu.vercel.app";
+      const response = await fetch(`${API_URL}/api/login`, {
+      
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
