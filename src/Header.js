@@ -1,115 +1,173 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import './Header.css';
 import {
   FiSearch,
   FiUser,
   FiHeart,
   FiShoppingCart,
-  
+  FiMail,
+  FiPhone,
+  FiTruck,
+  FiRefreshCw,
+  FiLogOut,
   FiX
-} from "react-icons/fi";
-import "./Header.css";
+} from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 
 const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [search, setSearch] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [user, setUser] = useState(null);
+  const [cartCount, setCartCount] = useState(0);
+  const [wishlistCount, setWishlistCount] = useState(0);
 
-  const navigate = useNavigate();
+  const loadHeaderData = () => {
+    let currentUser = null;
+    try {
+      const saved = localStorage.getItem('shopvibe_user');
+      currentUser = saved ? JSON.parse(saved) : null;
+    } catch (e) {
+      currentUser = null;
+    }
+    setUser(currentUser);
 
-  const handleSearch = (e) => {
+    const userId = currentUser && currentUser._id ? currentUser._id : 'guest';
+
+    axios
+      .get(`https://sslip.io/cart?userId=${userId}`)
+      .then((res) => {
+        const items = res.data || [];
+        let total = 0;
+        for (let i = 0; i < items.length; i++) {
+          total += items[i].quantity || 1;
+        }
+        setCartCount(total);
+      })
+      .catch((err) => console.log(err));
+
+    axios
+      .get(`https://sslip.io/wishlist?userId=${userId}`)
+      .then((res) => {
+        setWishlistCount((res.data || []).length);
+      })
+      .catch((err) => console.log(err));
+  };
+
+  useEffect(() => {
+    loadHeaderData();
+    window.addEventListener('shopvibe-update', loadHeaderData);
+    return () => window.removeEventListener('shopvibe-update', loadHeaderData);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('shopvibe_user');
+    localStorage.removeItem('shopvibe_token');
+    setUser(null);
+    window.location.href = '/';
+  };
+
+  const handleSearchSubmit = (e) => {
     e.preventDefault();
-
-    if (search.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(search)}`);
-      setSearch("");
+    if (searchTerm.trim()) {
       setSearchOpen(false);
+      window.location.href = `/shop?search=${searchTerm.trim()}`;
     }
   };
 
   return (
-    <>
-      {/* Moving Marquee */}
-      <div className="top-offer">
-        <div className="marquee-content">
-          ✨ WELCOME TO SHOPPINGZONE ✨
-          &nbsp;&nbsp; FREE SHIPPING ON ORDERS ABOVE ₹999
-          &nbsp;&nbsp; ✨ FLAT 50% OFF ✨
-          &nbsp;&nbsp; NEW COLLECTION ARRIVED
-          &nbsp;&nbsp; ✨ SHOP YOUR FAVOURITES ✨
-          &nbsp;&nbsp; EXCLUSIVE DEALS EVERY DAY
+    <header className="sv-header-wrapper">
+      <div className="sv-topbar">
+        <div className="sv-topbar-inner">
+          <div className="sv-topbar-left">
+            <span><FiMail /> support@shoppingmart.com</span>
+            <span><FiPhone /> +91 9789225623</span>
+          </div>
+          <div className="sv-topbar-right">
+            {/* eslint-disable-next-line jsx-a11y/no-distracting-elements */}
+          <marquee> Free shipping on Orders above ₹999 </marquee>
+
+          </div>
         </div>
       </div>
 
-      {/* Header */}
-      <header className="sz-header">
+      <div className="sv-navbar">
+        <div className="sv-navbar-inner">
+          <Link to="/home" className="sv-logo">
+            <span className="sv-logo-shop">Shop</span>
+            <span className="sv-logo-vibe">Vibe</span>
+          </Link>
 
-        <Link to="/" className="sz-logo">
-          SHOPPING<span>ZONE</span>
-        </Link>
+          <nav className="sv-nav-links">
+            <Link to="/home">HOME</Link>
+            <Link to="/shop">SHOP</Link>
+            <Link to="/category">CATEGORY</Link>
+            <Link to="/orders">ORDERS</Link>
+          </nav>
 
-        <nav className="sz-nav">
-          <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
-          <Link to="/category">Categories</Link>
-          <Link to="/order-track">OrderTrack</Link>
-          <Link to="/cart">
-  <FiShoppingBag />
-</Link>
+          <div className="sv-nav-actions">
+            {searchOpen ? (
+              <form className="sv-inline-search" onSubmit={handleSearchSubmit}>
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <button type="submit">
+                  <FiSearch />
+                </button>
+                <button type="button" onClick={() => setSearchOpen(false)}>
+                  <FiX />
+                </button>
+              </form>
+            ) : (
+              <button
+                type="button"
+                className="sv-icon-btn"
+                onClick={() => setSearchOpen(true)}
+                title="Search"
+              >
+                <FiSearch />
+              </button>
+            )}
 
-          
-        </nav>
+            {user ? (
+              <div className="sv-user-pill">
+                <span className="sv-user-name">Hi, {user.name}</span>
+                {user.role === 'admin' && (
+                  <Link to="/addproduct" className="sv-add-prod-link">
+                    + Product
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="sv-icon-btn"
+                  onClick={handleLogout}
+                  title="Logout"
+                >
+                  <FiLogOut />
+                </button>
+              </div>
+            ) : (
+              <Link to="/user-login" className="sv-icon-btn" title="Login / Register">
+                <FiUser />
+              </Link>
+            )}
 
-        {/* Four Working Icons */}
-        <div className="header-icons">
+            <Link to="/wishlist" className="sv-icon-btn sv-badge-wrap" title="Wishlist">
+              <FiHeart />
+              {wishlistCount > 0 && <span className="sv-badge">{wishlistCount}</span>}
+            </Link>
 
-          <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            title="Search"
-          >
-            {searchOpen ? <FiX /> : <FiSearch />}
-          </button>
-
-          <button
-            onClick={() => navigate("/wishlist")}
-            title="Wishlist"
-          >
-            <FiHeart />
-          </button>
-
-          <button
-            onClick={() => navigate("/cart")}
-            title="Cart"
-          >
-            <FiShoppingCart />
-          </button>
-
-          <button
-            onClick={() => navigate("/login")}
-            title="Login"
-          >
-            <FiUser />
-          </button>
-
+            <Link to="/cart" className="sv-icon-btn sv-badge-wrap" title="Shopping Cart">
+              <FiShoppingCart />
+              <span className="sv-badge">{cartCount}</span>
+            </Link>
+          </div>
         </div>
-      </header>
-
-      {/* Search Box */}
-      {searchOpen && (
-        <form className="sz-search-box" onSubmit={handleSearch}>
-          <input
-            type="text"
-            placeholder="Search your favourite products..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-
-          <button type="submit">
-            <FiSearch /> Search
-          </button>
-        </form>
-      )}
-
-    </>
+      </div>
+    </header>
   );
 };
 
